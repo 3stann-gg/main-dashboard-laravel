@@ -3,8 +3,14 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "build": "node scripts/build-static-preview.mjs",
+        "dev": "vite",
+        "preview:export": "php scripts/export-static-preview.php"
+    },
+    "dependencies": {
+        "@fontsource/poppins": "^5.2.6",
+        "@phosphor-icons/web": "^2.1.2",
+        "bootstrap": "5.3.7"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
