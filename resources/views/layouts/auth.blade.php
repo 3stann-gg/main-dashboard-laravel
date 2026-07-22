@@ -14,6 +14,7 @@
     <script src="{{ asset('assets/js/auth/guest-guard.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/components/typography-accessibility.css') }}">
   </head>
   <body class="login-page" data-module="@yield('module', 'auth')" data-page="@yield('page', 'login')">
     @yield('content')

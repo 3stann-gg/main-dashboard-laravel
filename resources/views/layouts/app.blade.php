@@ -15,6 +15,7 @@
     <script src="{{ asset('assets/js/auth/guard.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('assets/css/components/typography-accessibility.css') }}">
   </head>
   <body data-module="@yield('module', 'main')" data-page="@yield('page', 'dashboard')">
     <div class="app-shell" data-auth-guard>

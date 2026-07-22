@@ -90,32 +90,29 @@
         </li>
       </ul>
 
-      <p class="nav-title">Account</p>
-      <ul class="nav-list">
-        <li><a class="nav-link{{ request()->routeIs('settings') ? ' active' : '' }}" href="{{ route('settings') }}" data-page="settings" data-nav-tooltip="Settings" aria-label="Settings" @if(request()->routeIs('settings')) aria-current="page" @endif><i class="ph-fill ph-gear" aria-hidden="true"></i><span class="nav-label">Settings</span></a></li>
-        <li><a class="nav-link{{ request()->routeIs('profile') ? ' active' : '' }}" href="{{ route('profile') }}" data-page="profile" data-nav-tooltip="Profile" aria-label="Profile" @if(request()->routeIs('profile')) aria-current="page" @endif><i class="ph-fill ph-user-circle" aria-hidden="true"></i><span class="nav-label">Profile</span></a></li>
-        <li><button class="nav-link nav-link-button" type="button" data-logout data-nav-tooltip="Logout" aria-label="Logout"><i class="ph ph-sign-out" aria-hidden="true"></i><span class="nav-label">Logout</span></button></li>
-      </ul>
     </nav>
 
     <footer class="sidebar-footer">
       <div class="sidebar-profile-wrap">
-        <button class="sidebar-profile" id="profile-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
+        <button class="sidebar-profile" id="profile-toggle" type="button" aria-label="Open account menu for HIMS User" aria-haspopup="menu" aria-expanded="false" aria-controls="profile-menu">
           <span class="profile-avatar" aria-hidden="true">HU</span>
           <span class="profile-info"><span class="profile-name">HIMS User</span><span class="profile-role">Session simulation</span></span>
           <i class="ph ph-caret-up-down profile-chevron" aria-hidden="true"></i>
         </button>
         <div class="profile-menu" id="profile-menu" role="menu" hidden>
           <a class="profile-menu-link" href="{{ route('profile') }}" role="menuitem"><i class="ph ph-user" aria-hidden="true"></i>Profile</a>
-          <p class="profile-menu-label">Appearance</p>
-          <div class="theme-options" role="group" aria-label="Appearance theme">
+          <a class="profile-menu-link" href="{{ route('settings') }}" role="menuitem"><i class="ph ph-gear" aria-hidden="true"></i>Settings</a>
+          <div class="profile-menu-divider" role="separator"></div>
+          <p class="profile-menu-label" id="appearance-menu-label">Appearance</p>
+          <div class="theme-options" role="group" aria-labelledby="appearance-menu-label">
             <button type="button" role="menuitemradio" data-theme-option="light" aria-checked="false"><i class="ph ph-sun" aria-hidden="true"></i>Light</button>
             <button type="button" role="menuitemradio" data-theme-option="dark" aria-checked="false"><i class="ph ph-moon" aria-hidden="true"></i>Dark</button>
             <button type="button" role="menuitemradio" data-theme-option="system" aria-checked="false"><i class="ph ph-desktop" aria-hidden="true"></i>System</button>
           </div>
+          <div class="profile-menu-divider" role="separator"></div>
+          <button class="profile-menu-link profile-menu-logout" type="button" role="menuitem" data-logout><i class="ph ph-sign-out" aria-hidden="true"></i>Logout</button>
         </div>
       </div>
     </footer>
   </div>
-  <button class="desktop-sidebar-toggle" id="desktop-sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-controls="app-sidebar" aria-expanded="true"><i class="ph ph-caret-double-left" aria-hidden="true"></i></button>
 </aside>

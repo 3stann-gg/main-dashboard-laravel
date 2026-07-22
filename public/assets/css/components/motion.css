@@ -167,8 +167,6 @@ body,
 /* Navigation and sidebar collapse */
 .nav-link,
 .nav-link i,
-.desktop-sidebar-toggle,
-.desktop-sidebar-toggle i,
 .profile-menu,
 .search-results {
   transition:
@@ -218,9 +216,6 @@ body.sidebar-collapsed .profile-chevron {
   transform: translate3d(-4px, 0, 0);
   overflow: hidden;
 }
-
-.desktop-sidebar-toggle:hover i { transform: translate3d(-1px, 0, 0); }
-body.sidebar-collapsed .desktop-sidebar-toggle i { transform: rotate(180deg); }
 
 /* Navbar, dropdown, and button feedback */
 .search-box,
@@ -371,4 +366,83 @@ body.sidebar-collapsed .desktop-sidebar-toggle i { transform: rotate(180deg); }
   .skeleton {
     animation: none;
   }
+}
+
+/* Desktop collapsed navigation: one stable, centered icon rail. The mobile
+   drawer continues to use the expanded rules defined at the 991px breakpoint. */
+@media (min-width: 992px) {
+  body.sidebar-collapsed .sidebar-panel {
+    overflow: visible;
+  }
+
+  body.sidebar-collapsed .sidebar-header {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  body.sidebar-collapsed .sidebar-logo {
+    width: 100%;
+    justify-content: center;
+    gap: 0;
+  }
+
+  body.sidebar-collapsed .sidebar-nav {
+    padding-inline: 12px;
+  }
+
+  body.sidebar-collapsed .sidebar-nav li {
+    margin-bottom: 4px;
+  }
+
+  body.sidebar-collapsed .nav-link {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  body.sidebar-collapsed .nav-link > i:first-child {
+    width: 22px;
+    margin: 0;
+    transform: none;
+  }
+
+  body.sidebar-collapsed .nav-link:is(:hover, .active, :focus-visible) > i:first-child {
+    transform: none;
+  }
+
+  body.sidebar-collapsed .nav-link.active::before {
+    left: -12px;
+  }
+
+  body.sidebar-collapsed :is(.logo-text, .nav-label, .profile-info, .profile-chevron) {
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+    margin: 0;
+  }
+
+  body.sidebar-collapsed .sidebar-footer {
+    padding-inline: 12px;
+  }
+
+  body.sidebar-collapsed .sidebar-profile {
+    min-height: 58px;
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+
+  body.sidebar-collapsed .profile-avatar {
+    margin-inline: auto;
+  }
+
+  body.sidebar-collapsed .profile-menu {
+    right: auto;
+    left: calc(100% + 12px);
+    bottom: 0;
+  }
+
 }

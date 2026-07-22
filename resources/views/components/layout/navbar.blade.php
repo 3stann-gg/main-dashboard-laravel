@@ -1,6 +1,6 @@
 <header class="navbar-custom">
   <div class="navbar-left">
-    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-controls="app-sidebar" aria-expanded="false"><i class="ph ph-list" aria-hidden="true"></i></button>
+    <button class="menu-toggle" type="button" aria-label="Collapse sidebar" aria-controls="app-sidebar" aria-expanded="true"><i class="ph ph-list" aria-hidden="true"></i></button>
     <div class="app-identity"><p class="app-identity-title">HIMS Main System</p><span class="app-identity-subtitle">Hospital Operations Suite</span></div>
   </div>
   <div class="navbar-center">
