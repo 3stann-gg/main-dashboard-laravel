@@ -16,7 +16,6 @@
     const profileToggle = document.getElementById("profile-toggle");
     const profileMenu = document.getElementById("profile-menu");
     const sidebarToggle = document.querySelector(".menu-toggle");
-    const navbar = document.querySelector(".navbar-custom");
     const backdrop = document.querySelector("[data-sidebar-backdrop]");
     const searchInput = document.getElementById("global-search");
     const searchResults = document.getElementById("search-results");
@@ -200,10 +199,6 @@
     });
 
     const usesDrawer = () => window.innerWidth <= 991;
-    const syncNavbarHeight = () => {
-      if (!navbar) return;
-      document.documentElement.style.setProperty("--navbar-current-height", `${Math.ceil(navbar.getBoundingClientRect().height)}px`);
-    };
     const syncSidebarToggle = () => {
       if (!sidebarToggle) return;
       const expanded = usesDrawer()
@@ -238,11 +233,9 @@
     });
     window.addEventListener("resize", () => {
       if (!usesDrawer()) body.classList.remove("sidebar-open");
-      syncNavbarHeight();
       syncSidebarToggle();
       hideNavTooltip();
     });
-    syncNavbarHeight();
     syncSidebarToggle();
 
     const getProfileMenuItems = () => [...(profileMenu?.querySelectorAll('[role="menuitem"], [role="menuitemradio"]') || [])];
