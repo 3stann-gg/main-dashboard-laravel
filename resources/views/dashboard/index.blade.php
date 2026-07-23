@@ -6,7 +6,7 @@
 @section('page-label', 'HIMS Command Center')
 
 @push('styles')
-  <link rel="stylesheet" href="{{ asset('assets/css/pages/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/pages/dashboard-command-center.css') }}">
 @endpush
 
 @section('content')
@@ -15,5 +15,5 @@
 
 @push('scripts')
   <script src="{{ asset('assets/js/pages/dashboard-data.js') }}"></script>
-  <script src="{{ asset('assets/js/pages/dashboard.js') }}"></script>
+  <script src="{{ asset('assets/js/pages/dashboard-command-center.js') }}"></script>
 @endpush

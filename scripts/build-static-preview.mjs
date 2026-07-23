@@ -16,7 +16,7 @@ const requiredPages = [
 const requiredAssets = [
   "assets/css/style.css",
   "assets/css/components/typography-accessibility.css",
-  "assets/css/pages/dashboard.css",
+  "assets/css/pages/dashboard-command-center.css",
   "assets/js/auth/session.js",
   "assets/js/auth/guard.js",
   "assets/js/auth/guest-guard.js",
@@ -25,7 +25,7 @@ const requiredAssets = [
   "assets/js/core/theme-boot.js",
   "assets/js/data/module-registry.js",
   "assets/js/pages/dashboard-data.js",
-  "assets/js/pages/dashboard.js",
+  "assets/js/pages/dashboard-command-center.js",
   "assets/vendor/bootstrap/bootstrap.min.css",
   "assets/vendor/phosphor/regular/style.css",
   "assets/vendor/phosphor/fill/style.css",
