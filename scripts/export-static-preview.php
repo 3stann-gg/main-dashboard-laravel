@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 $root = dirname(__DIR__);
 $target = $root . DIRECTORY_SEPARATOR . 'static-preview';
 $publicAssets = $root . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'assets';
+$publicFavicon = $root . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'favicon.ico';
 $nodeModules = $root . DIRECTORY_SEPARATOR . 'node_modules';
 
 require $root . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';
@@ -88,6 +89,9 @@ function staticHtml(string $html): string
 removeTree($target, $root);
 mkdir($target, 0777, true);
 copyTree($publicAssets, $target . DIRECTORY_SEPARATOR . 'assets');
+if (!is_file($publicFavicon) || !copy($publicFavicon, $target . DIRECTORY_SEPARATOR . 'favicon.ico')) {
+    throw new RuntimeException('Unable to copy the application favicon.');
+}
 
 $pages = [
     '/' => 'index.html',

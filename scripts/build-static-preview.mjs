@@ -14,6 +14,7 @@ const requiredPages = [
   "reports/index.html",
 ];
 const requiredAssets = [
+  "favicon.ico",
   "assets/css/style.css",
   "assets/css/components/typography-accessibility.css",
   "assets/css/pages/dashboard-command-center.css",

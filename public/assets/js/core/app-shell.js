@@ -349,22 +349,45 @@
       if (!searchResults || !searchInput) return;
       const query = searchInput.value.trim().toLowerCase();
       if (!query) return closeSearch();
-      const matches = window.HimsModuleRegistry?.modules.filter((module) =>
-        [module.name, module.shortName, module.description].join(" ").toLowerCase().includes(query),
-      ) || [];
+      const registryModules = (window.HimsModuleRegistry?.modules || []).map((module) => ({ ...module, registryId: module.id }));
+      const discoveryModules = window.HimsModuleDiscovery?.modules || [];
+      const searchableModules = [...registryModules, ...discoveryModules].filter((module, index, modules) =>
+        modules.findIndex((candidate) => candidate.id === module.id) === index,
+      );
+      const matches = searchableModules.filter((module) =>
+        [module.name, module.shortName, module.description, module.statusLabel, module.state].join(" ").toLowerCase().includes(query),
+      );
       searchResults.innerHTML = "";
       matches.forEach((module) => {
         const result = document.createElement("button");
         result.type = "button";
         result.className = "search-result";
         result.setAttribute("role", "option");
+        if (!module.enabled) {
+          result.classList.add("is-unavailable");
+          result.setAttribute("aria-disabled", "true");
+        }
         result.innerHTML = `<i class="ph-fill ${module.icon}" aria-hidden="true"></i><span><strong></strong><small></small></span>`;
         result.querySelector("strong").textContent = module.name;
-        result.querySelector("small").textContent = module.statusLabel || module.state;
-        result.addEventListener("click", () => window.HimsModuleRegistry.navigate(module.id));
+        result.querySelector("small").textContent = [module.statusLabel, module.state].filter(Boolean).join(" · ");
+        result.addEventListener("click", () => {
+          if (module.enabled && module.registryId) {
+            window.HimsModuleRegistry?.navigate(module.registryId);
+            return;
+          }
+          document.dispatchEvent(new CustomEvent("hims:module-locate", { detail: { moduleId: module.id } }));
+          if (module.registryId) {
+            window.HimsModuleRegistry?.navigate(module.registryId);
+          } else {
+            document.dispatchEvent(new CustomEvent("hims:module-feedback", {
+              detail: { moduleId: module.id, message: `${module.name}: ${module.statusLabel || module.state}. No approved route is available.` },
+            }));
+          }
+          closeSearch();
+        });
         searchResults.appendChild(result);
       });
-      if (!matches.length) searchResults.innerHTML = '<p class="search-empty">No integration-ready module found.</p>';
+      if (!matches.length) searchResults.innerHTML = '<p class="search-empty">No frontend module matched your search.</p>';
       searchResults.hidden = false;
       searchInput.setAttribute("aria-expanded", "true");
     };
