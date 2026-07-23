@@ -3,6 +3,9 @@
   const status = (label, tone) => `<span class="status-chip status-chip--${tone}">${label}</span>`;
   const storageKey = "hims-dashboard-support-tab";
   const moduleStorageKey = "hims-dashboard-modules-expanded";
+  const dateTimeFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+  let clockTimer;
+  let refreshTimer;
   const emptyState = (iconName, title, detail) => `<div class="enterprise-empty" role="status"><span>${icon(iconName)}</span><div><strong>${title}</strong><p>${detail}</p></div></div>`;
 
   const header = (eyebrow, title, subtitle = "", trailing = "", id = "") => `
@@ -219,21 +222,31 @@
       const now = new Date();
       const output = host.querySelector("#dashboard-time");
       const freshness = host.querySelector("#dashboard-freshness");
-      if (output) output.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(now);
+      if (output) output.textContent = dateTimeFormatter.format(now);
       if (freshness) {
         const minutes = Math.floor((now - refreshedAt) / 60_000);
         freshness.textContent = minutes < 1 ? "Updated just now" : `Last updated ${minutes} min ago`;
       }
     };
     updateTime();
-    window.setInterval(updateTime, 60_000);
+    window.clearInterval(clockTimer);
+    clockTimer = window.setInterval(updateTime, 60_000);
     host.querySelector("#refresh-dashboard")?.addEventListener("click", (event) => {
       const button = event.currentTarget;
+      const label = button.querySelector("span");
       button.disabled = true;
-      button.classList.add("is-refreshing");
+      button.classList.add("is-loading");
+      button.setAttribute("aria-busy", "true");
+      if (label) label.textContent = "Refreshing";
       refreshedAt = new Date();
       updateTime();
-      setTimeout(() => { button.disabled = false; button.classList.remove("is-refreshing"); }, 650);
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(() => {
+        button.disabled = false;
+        button.classList.remove("is-loading");
+        button.removeAttribute("aria-busy");
+        if (label) label.textContent = "Refresh";
+      }, 450);
     });
     host.querySelector(".module-toggle")?.addEventListener("click", (event) => {
       const button = event.currentTarget;
